@@ -1,0 +1,477 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.clinicalBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.clinicalBg svg { width: 100%; height: 100%; }
+.pulseLine {
+  fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 8 12; opacity: 0.3; animation: dashMove 6s linear infinite;
+}
+.pulseLine2 {
+  fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 8 12; opacity: 0.24; animation: dashMove 7s linear infinite; animation-delay: -3s;
+}
+.ring {
+  fill: none; stroke: var(--primary); stroke-width: 1.5; opacity: 0.22;
+  transform-box: fill-box; transform-origin: center; animation: ringDrift 9s ease-in-out infinite;
+}
+.ring2 { animation-delay: 2.5s; }
+.ring3 { animation-delay: 5s; }
+@keyframes dashMove { to { stroke-dashoffset: -200; } }
+@keyframes ringDrift {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.22; }
+  50% { transform: scale(1.12) translateY(-8px); opacity: 0.34; }
+}
+
+.backBtn {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.backBtn:hover {
+  background: var(--primary-soft);
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.summaryMain {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.summarySide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doctorName {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.vBadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.vVerified {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.vPending {
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+}
+
+.vUnverified {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+  border-color: var(--primary);
+}
+
+.tabActive {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-color: transparent;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.summaryCard {
+  animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input,
+.select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.saveBtn {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.saveBtn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.verifyBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.verifyBtn,
+.unverifyBtn {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, background 0.15s, color 0.15s;
+}
+
+.verifyBtn {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+}
+
+.verifyBtn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.unverifyBtn {
+  background: var(--danger-soft);
+  color: var(--danger-dark);
+}
+
+.unverifyBtn:hover:not(:disabled) {
+  background: var(--danger);
+  color: #fff;
+}
+
+.verifyBtn:disabled,
+.unverifyBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.patientList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patientItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+
+.patientMain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.patientName {
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.patientName:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.patientMeta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.viewBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.viewBtn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .summarySide {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .patientItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .verifyBar {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseLine,
+  .ring,
+  .card,
+  .summaryCard {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulseLine,
+  .pulseLine2,
+  .ring {
+    animation: none;
+  }
+}
+
+.workList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workEmpty {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.workItem {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+
+.workGrid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.removeBtn {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger-dark);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.removeBtn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.addEntryBtn {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.addEntryBtn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+@media (min-width: 640px) {
+  .workGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

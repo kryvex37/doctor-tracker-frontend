@@ -7,11 +7,14 @@ import Modal from '@/components/ui/Modal';
 import Table from '@/components/ui/Table';
 import Pagination from '@/components/ui/Pagination';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateMessage';
+import { useToast } from '@/components/ui/Toast';
+import styles from '@/components/ui/ui.module.css';
 
 const LIMIT = 5;
 const EMPTY_PATIENT = { name: '', condition: '', age: '', notes: '' };
 
 export default function DoctorPatientsModal({ open, doctor, onClose }) {
+  const toast = useToast();
   const [patients, setPatients] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -80,8 +83,10 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
       setShowAdd(false);
       setPage(1);
       await load();
+      toast.success('Patient added');
     } catch (err) {
       setFormError(err.message || 'Failed to add patient');
+      toast.error(err.message || 'Failed to add patient');
     } finally {
       setSaving(false);
     }
@@ -92,6 +97,7 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
     setError('');
     try {
       await api.del(`/doctors/${doctorId}/patients/${patientId}`);
+      toast.success('Patient removed');
       if (patients.length === 1 && page > 1) {
         setPage(page - 1);
       } else {
@@ -99,8 +105,9 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
       }
     } catch (err) {
       setError(err.message || 'Failed to remove patient');
+      toast.error(err.message || 'Failed to remove patient');
     }
-  }, [doctorId, patients.length, page, load]);
+  }, [doctorId, patients.length, page, load, toast]);
 
   const columns = useMemo(
     () => [
@@ -113,7 +120,7 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
         render: (row) => (
           <button
             type="button"
-            className="btn btnGhostDanger btnSm"
+            className={`${styles.btn} ${styles.btnGhostDanger} ${styles.btnSm}`}
             onClick={() => removePatient(row._id)}
           >
             Remove
@@ -128,7 +135,7 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
     <Modal open={open} title={`Patients — ${doctor?.name || ''}`} onClose={onClose}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
         <input
-          className="input"
+          className={styles.input}
           placeholder="Search patients by name or condition"
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -136,7 +143,7 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
         />
         <button
           type="button"
-          className="btn btnPrimary"
+          className={`${styles.btn} ${styles.btnPrimary}`}
           onClick={() => setShowAdd((v) => !v)}
         >
           {showAdd ? 'Cancel' : 'Add patient'}
@@ -145,44 +152,44 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
 
       {showAdd && (
         <form onSubmit={addPatient} style={{ marginBottom: 16 }}>
-          {formError && <div className="formError">{formError}</div>}
-          <div className="formGrid">
-            <div className="formField">
+          {formError && <div className={styles.formError}>{formError}</div>}
+          <div className={styles.formGrid}>
+            <div className={styles.formField}>
               <label htmlFor="p-name">Name</label>
               <input
                 id="p-name"
-                className="input"
+                className={styles.input}
                 value={patient.name}
                 onChange={(e) => setPatient((p) => ({ ...p, name: e.target.value }))}
                 required
               />
             </div>
-            <div className="formField">
+            <div className={styles.formField}>
               <label htmlFor="p-condition">Condition</label>
               <input
                 id="p-condition"
-                className="input"
+                className={styles.input}
                 value={patient.condition}
                 onChange={(e) => setPatient((p) => ({ ...p, condition: e.target.value }))}
                 required
               />
             </div>
-            <div className="formField">
+            <div className={styles.formField}>
               <label htmlFor="p-age">Age</label>
               <input
                 id="p-age"
                 type="number"
                 min="0"
-                className="input"
+                className={styles.input}
                 value={patient.age}
                 onChange={(e) => setPatient((p) => ({ ...p, age: e.target.value }))}
               />
             </div>
-            <div className="formField">
+            <div className={styles.formField}>
               <label htmlFor="p-notes">Notes</label>
               <input
                 id="p-notes"
-                className="input"
+                className={styles.input}
                 value={patient.notes}
                 onChange={(e) => setPatient((p) => ({ ...p, notes: e.target.value }))}
               />
@@ -190,7 +197,7 @@ export default function DoctorPatientsModal({ open, doctor, onClose }) {
           </div>
           <button
             type="submit"
-            className="btn btnPrimary btnSm"
+            className={`${styles.btn} ${styles.btnPrimary} ${styles.btnSm}`}
             style={{ marginTop: 12 }}
             disabled={saving}
           >

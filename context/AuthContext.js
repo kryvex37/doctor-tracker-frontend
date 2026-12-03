@@ -32,8 +32,10 @@ export function AuthProvider({ children }) {
   );
 
   const register = useCallback(
-    async (name, email, password) => {
-      const data = await api.post('/auth/register', { name, email, password });
+    async (name, email, password, phone) => {
+      const payload = { name, email, password };
+      if (phone) payload.phone = phone;
+      const data = await api.post('/auth/register', payload);
       persist(data.token, data.user);
       return data.user;
     },
@@ -46,9 +48,23 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  const updateUser = useCallback((partial) => {
+    setUser((prev) => {
+      const next = { ...(prev || {}), ...(partial || {}) };
+      try {
+        const rawToken = getToken();
+        if (rawToken) storeSession(rawToken, next);
+        else window.localStorage.setItem('dt_user', JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
+
   const value = useMemo(
-    () => ({ token, user, ready, isAuthenticated: Boolean(token), login, register, logout }),
-    [token, user, ready, login, register, logout]
+    () => ({ token, user, ready, isAuthenticated: Boolean(token), login, register, logout, updateUser }),
+    [token, user, ready, login, register, logout, updateUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -42,6 +42,32 @@
   overflow-x: auto;
 }
 
+.checkCell {
+  width: 44px;
+  text-align: center;
+  padding-left: 14px;
+  padding-right: 8px;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.rowSelected {
+  background: var(--primary-soft);
+}
+
+.rowSelected:hover {
+  background: var(--primary-soft);
+}
+
+.mobileCards {
+  display: none;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -409,6 +435,19 @@
   font-size: 13px;
 }
 
+@media (max-width: 860px) {
+  .tableDesktop {
+    display: none;
+  }
+
+  .mobileCards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+}
+
 @media (max-width: 560px) {
   .formGrid {
     grid-template-columns: 1fr;
@@ -416,5 +455,48 @@
 
   .chartRow {
     grid-template-columns: 100px 1fr 40px;
+  }
+}
+.sectionTitle {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.workList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.workEmpty {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.workItem {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+
+.workGrid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .workGrid {
+    grid-template-columns: 1fr 1fr;
   }
 }
